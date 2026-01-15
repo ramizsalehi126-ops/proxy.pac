@@ -1,0 +1,21 @@
+function FindProxyForURL(url, host) {
+
+    // 🎮 گیم و استریم = مستقیم (پینگ کم)
+    if (
+        shExpMatch(host, "*.nvidia.com") ||
+        shExpMatch(host, "*.nvidiagrid.net") ||
+        shExpMatch(host, "*.geforcenow.com") ||
+        shExpMatch(host, "*.steampowered.com") ||
+        shExpMatch(host, "*.steamcontent.com") ||
+        shExpMatch(host, "*.steamcdn-a.akamaihd.net") ||
+        shExpMatch(host, "*.xboxlive.com") ||
+        shExpMatch(host, "*.playfabapi.com") ||
+        shExpMatch(host, "*.twitch.tv") ||
+        shExpMatch(host, "*.youtube.com")
+    ) {
+        return "DIRECT";
+    }
+
+    // 🌍 بقیه اینترنت → IPRoyal
+    return "PROXY geo.iproyal.com:12321";
+}
